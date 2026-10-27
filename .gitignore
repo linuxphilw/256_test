@@ -7,7 +7,6 @@ wheels/
 *.egg-info
 .idea/
 .env
-tests/
 *.pem
 *.ppk
 stuff.inc
