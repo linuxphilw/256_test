@@ -1,30 +1,16 @@
 import pytest
-from selenium import webdriver
-from selenium.webdriver.firefox.options import Options as FirefoxOptions
+from pathlib import Path
+import sys
 
-BASE_URL='http://localhost:5000'
+current_dir = Path(__file__).resolve().parent
+parent_dir = current_dir.parent
+sys.path.insert(0, str(parent_dir))
+from main_books import app
 
-def pytest_addoption(parser):
-    # This adds a custom flag: --headless
-    parser.addoption(
-        "--headless", action="store_true", default=False, help="Run Firefox in headless mode"
-    )
 
-# This basically create a "setup" and "teardown" routine
-
-@pytest.fixture
-def browser(request):
-    options = FirefoxOptions()
-
-    # Check if the --headless flag was passed in the terminal
-    if request.config.getoption("--headless"):
-        options.add_argument("-headless")  # Newer syntax uses single dash or option method
-
-    driver = webdriver.Firefox(options=options)
-    yield driver
-    driver.quit()
-
-@pytest.fixture
-def base_url():
-    """Fixture to provide the base URL to tests."""
-    return BASE_URL
+@pytest.fixture(scope="session")
+def client():
+# Import your actual Flask app factory
+    app.config.update({"TESTING": True})
+    with app.test_client() as test_client:
+        yield test_client

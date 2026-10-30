@@ -1,0 +1,34 @@
+import pytest
+from selenium import webdriver
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+import os
+
+BASE_URL='http://127.0.0.1:5000'
+
+def pytest_addoption(parser):
+    # This adds a custom flag: --headless
+    parser.addoption(
+        "--headless", action="store_true", default=False, help="Run Firefox in headless mode"
+    )
+
+# This basically create a "setup" and "teardown" routine
+
+@pytest.fixture
+def browser(request):
+    os.environ["no_proxy"] = "localhost,127.0.0.1"
+    options = FirefoxOptions()
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
+
+    # Check if the --headless flag was passed in the terminal
+    if request.config.getoption("--headless"):
+        options.add_argument("-headless")  # Newer syntax uses single dash or option method
+
+    driver = webdriver.Firefox(options=options)
+    yield driver
+    driver.quit()
+
+@pytest.fixture
+def base_url():
+    """Fixture to provide the base URL to tests."""
+    return BASE_URL
