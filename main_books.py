@@ -60,7 +60,7 @@ def book_info(bookid: int=0):
     book = bookinfo.pop(0)
     authors = bookinfo
 
-    return f"{book} authors: {authors}"
+    return render_template('bookinfo.html',book=book, authors=authors)
 
 if __name__ == "__main__":
     app.run()

@@ -19,15 +19,15 @@
     <th>Publisher</th>
 </tr>
     <tr>
-        <td><a href="/bookinfo/{{data[0]['book_id']}}">{{data[0]['title']}}</a></td>
-        <td>{{data[0].pubyear}}</td>
-        <td>{{data[0].isbn}}</td>
-        <td>{{data[0]['isbn13']}}</td>
-        <td>{{data[0]['pubname']}}</td>
+        <td><a href="/bookinfo/{{book['book_id']}}">{{book['title']}}</a></td>
+        <td>{{book.pubyear}}</td>
+        <td>{{book.isbn}}</td>
+        <td>{{book['isbn13']}}</td>
+        <td>{{book['pubname']}}</td>
     </tr>
 </table>
 <ul>
-    {% for item in data[1] %}
+    {% for item in authors %}
     <li>
         <a href="/byauthorid/{{item['author_id']}}">{{item['firstname']}} {{item['lastname']}}</a>
     </li>
