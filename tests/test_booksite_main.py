@@ -29,3 +29,7 @@ def test_books_by_author(client):
 
     assert response.status_code == 200
     assert "Including Marine Plants" in response.text
+
+def test_book_info(client):
+    response = client.get('/bookinfo/82')
+    assert "The Mad Scientist&#39;s" in response.text
