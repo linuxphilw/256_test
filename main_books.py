@@ -57,7 +57,10 @@ def book_info(bookid: int=0):
     sshkey = os.getenv("MY_SSH_KEY")
     sshport = int(os.getenv("SSH_PORT", "22"))
     bookinfo = get_book_info(bookid, dbuser, dbpasswd, dbname, sshkey, dbhost, sshport)
-    return bookinfo
+    book = bookinfo.pop(0)
+    authors = bookinfo
+
+    return f"{book} authors: {authors}"
 
 if __name__ == "__main__":
     app.run()

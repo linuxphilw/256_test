@@ -17,7 +17,7 @@ def get_book_info(bookid, dbuser, dbpasswd, dbname, sshkey, host, sshport)-> lis
             cursor1.callproc('getbookbyid', (bookid,))
 
             booklist: list[dict[str, Any]] = []  # needs to be moved before for loop
-            authorlist = []
+            # authorlist = []
 
             for result in cursor1.stored_results():
                 # print(result2.fetchall())
@@ -34,8 +34,8 @@ def get_book_info(bookid, dbuser, dbpasswd, dbname, sshkey, host, sshport)-> lis
                 for author_id, lastname, firstname, authorder in result.fetchall():
                     next_author = {'author_id': author_id, 'lastname': lastname, 'firstname': firstname,
                                    'authorder': authorder}
-                    authorlist.append(next_author)
+                    booklist.append(next_author)
 
-            booklist.append(authorlist)
+
 
             return booklist
