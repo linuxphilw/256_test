@@ -10,9 +10,12 @@ def getauthors(searchterm, configs):
 
             cursor1 = db1.cursor(buffered=True)
             cursor1.callproc('getauthors', (searchterm,))
+
+            # put author_list = [] here instead
+            author_list = []
             for result in cursor1.stored_results():
                 # print(result2.fetchall())
-                author_list = []
+
                 for lastname, firstname, author_id in result.fetchall():
                     next_author = (author_id,f"{lastname}, {firstname}")
                     author_list.append(next_author)

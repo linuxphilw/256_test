@@ -17,3 +17,15 @@ def test_homepage_title_contains_site_name(client):
     response = client.get("/")
 
     assert b"<title>Phils Book Lovers App</title>" in response.data
+    # assert "<title>Phils Book Lovers App</title>" in response.text
+
+def test_byauthor_list(client):
+    response = client.get("/byauthor")
+    assert "<option value=\"None\">Choose an author</option>" in response.text
+
+def test_books_by_author(client):
+    payload = {'choose_author': 5}
+    response = client.post("/byauthor", data=payload)
+
+    assert response.status_code == 200
+    assert "Including Marine Plants" in response.text

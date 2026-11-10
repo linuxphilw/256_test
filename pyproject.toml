@@ -23,5 +23,8 @@ dev = [
 ]
 
 [tool.pyright]
+exclude = ["**/working"]
 venvPath = "."
 venv = ".venv"
+typeCheckingMode = "standard"
+# takes options off  basic standard strict

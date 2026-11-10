@@ -3,7 +3,9 @@ from pathlib import Path
 import sys
 
 current_dir = Path(__file__).resolve().parent
+# Find the parent directory of the tests folder
 parent_dir = current_dir.parent
+# Insert that path into the beginning of the system path
 sys.path.insert(0, str(parent_dir))
 from main_books import app
 

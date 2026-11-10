@@ -6,6 +6,7 @@ import os
 from dotenv import load_dotenv
 from forms.get_authors import GetAuthors
 from models.byauthorid import getbooksbyauthid
+from models.bookinfo import get_book_info
 load_dotenv()
 
 app = Flask(__name__)
@@ -34,13 +35,29 @@ def showauthors():
         dbpasswd = os.getenv('DB_PASSWORD')
         dbuser = os.getenv("USER_NAME")
         dbname = os.getenv("DB_NAME")
-        books = getbooksbyauthid(authorid, dbuser, dbpasswd, dbname)
+        dbhost = os.getenv("SSH_SERVER")
+        sshkey = os.getenv("MY_SSH_KEY")
+        sshport = int(os.getenv("SSH_PORT", "22"))
+        books = getbooksbyauthid(authorid, dbuser, dbpasswd, dbname, sshkey, dbhost, sshport)
 
+        # return books
         return render_template('books.html', data=books)
 
     else:
         return render_template('byauthors.html',form=form)
 
+
+@app.route('/bookinfo/<int:bookid>')
+def book_info(bookid: int=0):
+
+    dbpasswd = os.getenv('DB_PASSWORD')
+    dbuser = os.getenv("USER_NAME")
+    dbname = os.getenv("DB_NAME")
+    dbhost = os.getenv("SSH_SERVER")
+    sshkey = os.getenv("MY_SSH_KEY")
+    sshport = int(os.getenv("SSH_PORT", "22"))
+    bookinfo = get_book_info(bookid, dbuser, dbpasswd, dbname, sshkey, dbhost, sshport)
+    return bookinfo
 
 if __name__ == "__main__":
     app.run()
