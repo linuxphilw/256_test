@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from forms.get_authors import GetAuthors
 from models.byauthorid import getbooksbyauthid
 from models.bookinfo import get_book_info
+
 load_dotenv()
 
 app = Flask(__name__)
@@ -61,6 +62,8 @@ def book_info(bookid: int=0):
     authors = bookinfo
 
     return render_template('bookinfo.html',book=book, authors=authors)
+
+
 
 if __name__ == "__main__":
     app.run()
