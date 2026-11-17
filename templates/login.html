@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="POST" action="/login">
+    {{ form.csrf_token }}
+    {% if form.csrf_token.errors %}
+        <div class="warning">You have submitted an invalid CSRF token</div>
+    {% endif %}
+
+    {{form.user_name.label}}{{form.user_name}}<br>
+    {{form.pass_word.label}}{{form.pass_word}}<br>
+
+    {% if form.errors %}
+        <p> {{form.errors.items()}}</p>
+    {% endif %}
+
+    {{form.submit()}}
+</form>
+</body>
+</html>

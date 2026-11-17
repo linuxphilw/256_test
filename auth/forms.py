@@ -21,3 +21,8 @@ class NewUsers(FlaskForm):
     question_2 = StringField('Question 2:', validators=[DataRequired()])
     answer_2 = StringField('Answer 2:', validators=[DataRequired()])
     submit = SubmitField("Create your account")
+
+class LoginUser(FlaskForm):
+    user_name=StringField("Username:", validators=[DataRequired()])
+    pass_word = StringField('Password:',validators=[DataRequired(), Length(8,25)] )
+    submit = SubmitField("Log in!")

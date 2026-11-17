@@ -37,3 +37,7 @@ def test_book_info(client):
 def test_register_user(client):
     response = client.get('/auth/register')
     assert '<input id="csrf_token" name="csrf_token" type="hidden"' in response.text
+
+def test_login_form(client):
+    response = client.get('/auth/login')
+    assert '<label for="user_name">' in response.text
