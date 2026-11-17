@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from forms.get_authors import GetAuthors
 from models.byauthorid import getbooksbyauthid
 from models.bookinfo import get_book_info
+from auth import auth_bp
 
 load_dotenv()
 
@@ -63,7 +64,8 @@ def book_info(bookid: int=0):
 
     return render_template('bookinfo.html',book=book, authors=authors)
 
-
+# includes routes /auth/register and /auth/login
+app.register_blueprint(auth_bp)
 
 if __name__ == "__main__":
     app.run()

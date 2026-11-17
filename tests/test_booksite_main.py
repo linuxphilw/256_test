@@ -33,3 +33,7 @@ def test_books_by_author(client):
 def test_book_info(client):
     response = client.get('/bookinfo/82')
     assert "The Mad Scientist&#39;s" in response.text
+
+def test_register_user(client):
+    response = client.get('/auth/register')
+    assert '<input id="csrf_token" name="csrf_token" type="hidden"' in response.text
