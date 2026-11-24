@@ -7,7 +7,7 @@
 <body>
 
 <h1>Enter your account information</h1>
-<form method="POST" action="/newuser">
+<form method="POST" action="/auth/register">
     {{ form.csrf_token }}
     {% if form.csrf_token.errors %}
         <div class="warning">You have submitted an invalid CSRF token</div>
