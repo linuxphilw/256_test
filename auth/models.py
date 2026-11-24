@@ -10,8 +10,9 @@ from sshtunnel import SSHTunnelForwarder
 # Fix this so it does not hard code the host and port
 
 def insert_user(form_data):
-
-    with (SSHTunnelForwarder((os.getenv('SSH_SERVER'), int(os.getenv('SSH_PORT'))), ssh_pkey=os.getenv('MY_SSH_KEY'), ssh_username=os.getenv('USER_NAME'),
+    port_num = int(os.getenv("SSH_PORT", "22"))
+    ssh_host = os.getenv('SSH_SERVER', '127.0.0.1')
+    with (SSHTunnelForwarder((ssh_host, port_num), ssh_pkey=os.getenv('MY_SSH_KEY'), ssh_username=os.getenv('USER_NAME'),
                             remote_bind_address=("localhost", 3306)) as server):
 
         with mysql.connector.connect(user=os.getenv("USER_NAME"), database=os.getenv('DB_NAME'), password=os.getenv("DB_PASSWORD"),
