@@ -8,6 +8,7 @@ from forms.get_authors import GetAuthors
 from models.byauthorid import getbooksbyauthid
 from models.bookinfo import get_book_info
 from auth import auth_bp
+from add import add_bp
 
 load_dotenv()
 
@@ -66,6 +67,7 @@ def book_info(bookid: int=0):
 
 # includes routes /auth/register and /auth/login
 app.register_blueprint(auth_bp)
+app.register_blueprint(add_bp)
 
 if __name__ == "__main__":
     app.run()

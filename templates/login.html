@@ -5,7 +5,7 @@
     <title>Title</title>
 </head>
 <body>
-<form method="POST" action="/login">
+<form method="POST" action="/auth/login">
     {{ form.csrf_token }}
     {% if form.csrf_token.errors %}
         <div class="warning">You have submitted an invalid CSRF token</div>

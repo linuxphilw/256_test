@@ -1,11 +1,16 @@
 import os
 import secrets
 import string
+# Note this version of argon2 is NOT the flask-argon2 ?
 import argon2
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError, VerificationError
 import mysql.connector
 from mysql.connector import errorcode
 from sshtunnel import SSHTunnelForwarder
+from typing import Any
 
+ph = PasswordHasher()
 
 # Fix this so it does not hard code the host and port
 
@@ -47,5 +52,63 @@ def insert_user(form_data):
             else:
                 # user does exist
                 return False
+
+def login_user(useremail: str, password: str)-> dict[str, Any]:
+    port_num = int(os.getenv("SSH_PORT", "22"))
+    ssh_host = os.getenv('SSH_SERVER', '127.0.0.1')
+    with (SSHTunnelForwarder((ssh_host, port_num), ssh_pkey=os.getenv('MY_SSH_KEY'),
+                             ssh_username=os.getenv('USER_NAME'),
+                             remote_bind_address=("localhost", 3306)) as server):
+        with mysql.connector.connect(user=os.getenv("USER_NAME"), database=os.getenv('DB_NAME'),
+                                     password=os.getenv("DB_PASSWORD"),
+                                     host="localhost", port=server.local_bind_port) as db1:
+            cursor1 = db1.cursor()
+            results: dict[str, Any] = {'valid_password': False}
+            try:
+                cursor1.callproc('get_customer',(useremail,))
+            except mysql.connector.Error as err:
+                # user does NOT exist
+                if err.errno == errorcode.ER_SIGNAL_EXCEPTION:
+                    results["error"] = "NO USER"
+                    return results
+                else:
+                    results['error'] = "UNKNOWN ERROR"
+                    return results
+            else:
+                for result in cursor1.stored_results():
+                    row = result.fetchone()
+                    if row:
+                        customer_id, fname, lname, email, dateadded, hashpw, status, verifycode, verifystatus = row
+                        results["customer_id"] = customer_id
+                        results["fname"] = fname
+                        results["lname"] = lname
+                        results["email"] = email
+                        results["dateadded"] = dateadded
+                        # results["hashpw"] = hashpw
+                        results["status"] = status
+                        # results["verifycode"] = verifycode
+                        results["verifystatus"] = verifystatus
+                        try:
+                            if not isinstance(hashpw, str):
+                                raise ValueError("Invalid or missing password hash")
+
+                            ph.verify(hashpw, password)
+                            results['error'] = "None"
+                            results["valid_password"] = True
+                            return results
+                        except (VerificationError, VerifyMismatchError):
+                            results["valid_password"] = False
+                            results["error"] = "Invalid password"
+                            return results
+                    else:
+                        results["error"] = "NO USER"
+                        return results
+
+    results['error'] = "NO USER"
+    return results
+
+
+
+
 
 
