@@ -18,6 +18,7 @@ def register():
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
+    session['logged_in'] = False
     form = LoginUser()
     if form.validate_on_submit():
         username = request.form.get('user_name', "")
